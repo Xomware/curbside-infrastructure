@@ -37,8 +37,7 @@ locals {
 }
 
 data "aws_iam_policy_document" "invites" {
-  for_each                = local.invites_lambdas
-  source_policy_documents = [data.aws_iam_policy_document.table_key.json]
+  for_each = local.invites_lambdas
 
   statement {
     sid       = "Table"

@@ -20,8 +20,6 @@ locals {
 # Read-only on the table except its own daily QUOTA# counter, whose attribute
 # names B9 must match. Only parse can read the API key.
 data "aws_iam_policy_document" "capture_parse" {
-  source_policy_documents = [data.aws_iam_policy_document.table_key.json]
-
   statement {
     sid       = "Read"
     actions   = ["dynamodb:GetItem", "dynamodb:Query"]
@@ -60,8 +58,6 @@ data "aws_iam_policy_document" "capture_parse" {
 }
 
 data "aws_iam_policy_document" "capture_apply" {
-  source_policy_documents = [data.aws_iam_policy_document.table_key.json]
-
   statement {
     sid = "Table"
     actions = [
