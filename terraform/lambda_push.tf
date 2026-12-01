@@ -2,8 +2,6 @@
 # filter keeps every other write from invoking it at all.
 
 data "aws_iam_policy_document" "push_send" {
-  source_policy_documents = [data.aws_iam_policy_document.table_key.json]
-
   statement {
     sid       = "Devices"
     actions   = ["dynamodb:GetItem", "dynamodb:Query", "dynamodb:DeleteItem"]

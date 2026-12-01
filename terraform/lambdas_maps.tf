@@ -100,10 +100,7 @@ locals {
 data "aws_iam_policy_document" "maps" {
   for_each = local.maps_lambdas
 
-  source_policy_documents = concat(
-    [data.aws_iam_policy_document.table_key.json],
-    each.key == "maps_delete" ? [data.aws_iam_policy_document.footprints_delete.json] : [],
-  )
+  source_policy_documents = each.key == "maps_delete" ? [data.aws_iam_policy_document.footprints_delete.json] : []
 
   statement {
     sid       = "Table"

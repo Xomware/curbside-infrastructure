@@ -71,8 +71,6 @@ locals {
 data "aws_iam_policy_document" "footprints_map" {
   for_each = local.footprints_map_access
 
-  source_policy_documents = [data.aws_iam_policy_document.table_key.json]
-
   statement {
     sid       = "MapMeta"
     actions   = each.value.actions
@@ -110,18 +108,6 @@ data "aws_iam_policy_document" "footprints_read" {
     actions   = ["s3:GetObject"]
     resources = ["${aws_s3_bucket.footprints.arn}/footprints/*"]
   }
-
-  statement {
-    sid       = "BucketKeyDecrypt"
-    actions   = ["kms:Decrypt"]
-    resources = [aws_kms_key.main.arn]
-
-    condition {
-      test     = "StringEquals"
-      variable = "kms:ViaService"
-      values   = ["s3.${var.aws_region}.amazonaws.com"]
-    }
-  }
 }
 
 data "aws_iam_policy_document" "footprints_fetch" {
@@ -131,18 +117,6 @@ data "aws_iam_policy_document" "footprints_fetch" {
     sid       = "WriteFootprints"
     actions   = ["s3:PutObject"]
     resources = ["${aws_s3_bucket.footprints.arn}/footprints/*"]
-  }
-
-  statement {
-    sid       = "BucketKeyEncrypt"
-    actions   = ["kms:GenerateDataKey", "kms:Decrypt"]
-    resources = [aws_kms_key.main.arn]
-
-    condition {
-      test     = "StringEquals"
-      variable = "kms:ViaService"
-      values   = ["s3.${var.aws_region}.amazonaws.com"]
-    }
   }
 
   statement {

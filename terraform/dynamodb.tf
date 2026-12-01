@@ -46,8 +46,7 @@ resource "aws_dynamodb_table" "main" {
   }
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_key.main.arn
+    enabled = false
   }
 
   lifecycle {
